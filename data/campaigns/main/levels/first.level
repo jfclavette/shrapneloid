@@ -1,0 +1,26 @@
+// Level name
+New Hire Orientation
+
+// Level Description. Use \n for a line break.
+Welcome, rookie!\n\n Strap in. The two big arrows on the control panel move you horizontally and the big one labelled SPACE is how you launch resting balls. There's this other thing on the side... You put your hand on it and wave it around to move, but personally I don't trust that new-fangled stuff.\n\n Anyway, clear the debris and try not to to lose too many balls. Also, if you could keep the shrapnel from falling on our heads, that would be swell. Some of it is valuable too.
+
+// Level Width (Blocks)
+16
+
+// Level Height (Blocks)
+6
+
+// Second paddle.
+no
+
+// Top offset; how many rows are skipped from the top.
+3
+
+// Block data which should be Width * Height in size. Whitespace is optional.
+// Could be in a single line.
+#########x######
+..x.oo.oo..oo...
+.oo...oo..o.ooo.
+..oo...*oo..x.oo
+.o..oo..oo..xo.o
+o.x..x.o.x.oo..o

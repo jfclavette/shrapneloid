@@ -1,0 +1,51 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Visual Studio 2022 (${{ matrix.preset }})
+    # Not windows-latest, which has a newer Visual Studio.
+    runs-on: windows-2022
+    timeout-minutes: 45
+
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [debug-windows, release-windows]
+
+    env:
+      VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}\vcpkg-cache
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # So raylib and Catch2 are only built when their versions change.
+      - name: Cache vcpkg packages
+        uses: actions/cache@v6
+        with:
+          path: vcpkg-cache
+          key: vcpkg-windows-2022-${{ matrix.preset }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json') }}
+
+      # The developer command prompt provides the same compiler and vcpkg as
+      # opening the folder in Visual Studio. It only lasts for one step.
+      - name: Configure, build and test
+        shell: cmd
+        run: |
+          if not exist "%VCPKG_DEFAULT_BINARY_CACHE%" mkdir "%VCPKG_DEFAULT_BINARY_CACHE%"
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 || exit /b 1
+          if not defined VCPKG_ROOT (
+            echo Visual Studio did not set VCPKG_ROOT.
+            exit /b 1
+          )
+          echo Using vcpkg from "%VCPKG_ROOT%"
+          cmake --preset ${{ matrix.preset }} || exit /b 1
+          cmake --build --preset ${{ matrix.preset }} || exit /b 1
+          ctest --test-dir build/${{ matrix.preset }} --output-on-failure --no-tests=error || exit /b 1

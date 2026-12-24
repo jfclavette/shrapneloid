@@ -1,0 +1,31 @@
+// Level name
+Double Duty
+
+// Level Description. Use \n for a line break.
+This is not a drill. The barrier in sector 2814 has collapsed completely.\n\n There's no hope of you handling that alone. You're going to meet one of our best, Simon.  Do what he says.\n\n Hopefully you two can protect us long enough to facilitate the evacuation.
+
+// Level Width (Blocks)
+16
+
+// Level Height (Blocks)
+11
+
+// Second paddle, at the top: "yes" or "no".
+yes
+
+// Top offset; how many rows are skipped from the top.
+7
+
+// Block data which should be Width * Height in size. Whitespace is optional.
+// Could be in a single line.
+..oo..oxxo..oo..
+.ooo.ox**xo.ooo.
+oo.#o.o**o.o#.oo
+ooo#.xx..xx.#ooo
+o.xx.o*xx*o.xx.o
+##.xo.#**#.ox.##
+o.xx.o*xx*o.xx.o
+ooo#.xx..xx.#ooo
+oo.#o.o**o.o#.oo
+.ooo.ox**xo.ooo.
+..oo..oxxo..oo..

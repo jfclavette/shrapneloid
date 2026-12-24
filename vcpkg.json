@@ -1,0 +1,7 @@
+{
+  "name": "shrapneloid",
+  "dependencies": [
+    "catch2",
+    "raylib"
+  ]
+}

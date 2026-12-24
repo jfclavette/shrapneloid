@@ -1,0 +1,9 @@
+target_sources(shrapneloid_core
+    PRIVATE
+        common.cpp
+        end_screen.cpp
+        gameplay.cpp
+        loading_screen.cpp
+        main_menu.cpp
+        pause_menu.cpp
+)

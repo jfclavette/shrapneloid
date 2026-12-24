@@ -1,0 +1,65 @@
+name: Linux
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Clang (${{ matrix.preset }})
+    # Not ubuntu-latest, so that the compiler doesn't change on its own.
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [debug-linux, release-linux]
+
+    env:
+      # The most recent one that's installed on the runner.
+      CLANG_VERSION: 22
+      VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/vcpkg-cache
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # What vcpkg needs to build raylib and its dependencies.
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            xorg-dev libgl1-mesa-dev libglu1-mesa-dev \
+            autoconf autoconf-archive automake libtool
+
+      # So raylib and Catch2 are only built when their versions change.
+      - name: Cache vcpkg packages
+        uses: actions/cache@v6
+        with:
+          path: vcpkg-cache
+          key: vcpkg-ubuntu-26.04-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json') }}
+
+      # The preset expects Ninja in /usr/bin, but the runner may have it elsewhere.
+      - name: Configure
+        run: |
+          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
+          export VCPKG_ROOT="$VCPKG_INSTALLATION_ROOT"
+          cmake --preset ${{ matrix.preset }} \
+            -D CMAKE_C_COMPILER=clang-$CLANG_VERSION \
+            -D CMAKE_CXX_COMPILER=clang++-$CLANG_VERSION \
+            -D CMAKE_MAKE_PROGRAM="$(command -v ninja)"
+
+      - name: Build
+        run: cmake --build build/${{ matrix.preset }}
+
+      - name: Test
+        run: ctest --test-dir build/${{ matrix.preset }} --output-on-failure --no-tests=error
+
+      - name: Run clang-tidy
+        if: matrix.preset == 'debug-linux'
+        run: run-clang-tidy-$CLANG_VERSION -quiet -clang-tidy-binary clang-tidy-$CLANG_VERSION -p build/${{ matrix.preset }}

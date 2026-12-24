@@ -1,0 +1,15 @@
+Checks: >
+  -*,
+  bugprone-*,
+  clang-analyzer-*,
+  performance-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-unchecked-optional-access,
+  -clang-analyzer-optin.core.EnumCastOutOfRange,
+  -performance-enum-size,
+  -performance-inefficient-string-concatenation
+WarningsAsErrors: '*'
+HeaderFilterRegex: '[/\\](src|tests)[/\\]'
+CheckOptions:
+  bugprone-exception-escape.CheckMain: false
+  performance-move-const-arg.CheckTriviallyCopyableMove: false

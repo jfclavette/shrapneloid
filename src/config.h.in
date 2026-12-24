@@ -1,0 +1,6 @@
+#pragma once
+
+// const char* because raylib expects const char* for everything and
+// clang-tidy is really afraid that the string_view is not null-terminated
+// if you use string_view.data().
+inline constexpr const char *PROJECT_NAME = "@SHRAPNELOID_HUMAN_PROJECT_NAME@";

@@ -1,0 +1,13 @@
+// Campaign name
+Main
+
+// Description
+This is the main campaign of shrapneloid
+
+// Levels root
+data/campaigns/main/levels
+
+// Levels
+first.level
+second.level
+third.level
